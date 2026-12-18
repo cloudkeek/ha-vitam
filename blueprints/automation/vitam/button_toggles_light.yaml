@@ -1,0 +1,52 @@
+blueprint:
+  name: vitam – button toggles a light
+  description: >
+    Toggle one or more lights with a button on the board.
+    Short presses fire when the button is released; long presses fire while
+    it is still held (threshold in the integration's options).
+  domain: automation
+  source_url: https://github.com/cloudkeek/ha-vitam/blob/main/blueprints/automation/vitam/button_toggles_light.yaml
+  input:
+    board:
+      name: Board
+      selector:
+        device:
+          filter:
+            - integration: vitam
+    press:
+      name: Button and press
+      default: button_a_short_press
+      selector:
+        select:
+          options:
+            - label: Button A – short press
+              value: button_a_short_press
+            - label: Button A – long press
+              value: button_a_long_press
+            - label: Button B – short press
+              value: button_b_short_press
+            - label: Button B – long press
+              value: button_b_long_press
+            - label: Buttons A+B together – short press
+              value: button_ab_short_press
+            - label: Buttons A+B together – long press
+              value: button_ab_long_press
+    light:
+      name: Light
+      selector:
+        target:
+          entity:
+            - domain: light
+
+mode: single
+max_exceeded: silent
+
+triggers:
+  - trigger: device
+    domain: vitam
+    device_id: !input board
+    type: !input press
+
+actions:
+  - action: light.toggle
+    target: !input light

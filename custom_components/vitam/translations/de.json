@@ -1,0 +1,216 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "description": "Wähle das Board, das eingerichtet werden soll.",
+        "data": {
+          "address": "Gerät"
+        },
+        "data_description": {
+          "address": "Boards, die Home Assistant gerade per Bluetooth sieht (lokaler Adapter oder Bluetooth-Proxy)."
+        }
+      },
+      "bluetooth_confirm": {
+        "description": "Möchtest du {name} einrichten?"
+      }
+    },
+    "abort": {
+      "already_configured": "Gerät ist bereits eingerichtet",
+      "already_in_progress": "Die Einrichtung läuft bereits",
+      "no_devices_found": "Kein Board gefunden. Läuft ein Programm mit Bluetooth-Diensten, ist er in Reichweite eines Bluetooth-Adapters oder -Proxys und nicht mit einem anderen Gerät verbunden?",
+      "not_supported": "Dieses Gerät ist kein unterstütztes Board."
+    }
+  },
+  "exceptions": {
+    "device_not_found": {
+      "message": "Board {address} ist außer Reichweite aller Bluetooth-Adapter und -Proxys."
+    },
+    "cannot_connect": {
+      "message": "Verbindung zu Board {address} fehlgeschlagen: {error}"
+    },
+    "not_connected": {
+      "message": "Das Board ist gerade nicht verbunden."
+    },
+    "invalid_pattern": {
+      "message": "Ein Muster braucht genau 25 LEDs, Zeile für Zeile: „#“ oder „1“ für an, „.“ oder „0“ für aus."
+    },
+    "unknown_board": {
+      "message": "Der Board-Typ dieses Eintrags ist unbekannt. Entferne den Eintrag und richte das Board neu ein."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Board-Optionen",
+        "data": {
+          "temperature_offset": "Temperatur-Ausgleich",
+          "long_press_seconds": "Langer Druck ab",
+          "display_orientation": "Display-Ausrichtung"
+        },
+        "data_description": {
+          "temperature_offset": "Der Sensor misst die Chip-Temperatur, die einige Grad zu hoch liegt. Mit einem Thermometer vergleichen und die Differenz eintragen (z. B. -3).",
+          "long_press_seconds": "Wie lange eine Taste gehalten werden muss, damit es als langer Druck zählt. Ein kurzer Druck wird beim Loslassen gemeldet.",
+          "display_orientation": "Gedreht: Das Board hängt über Kopf (z. B. Wandgehäuse mit Kabel unten). Automatisch: gedreht, sobald der Lage-Sensor „USB unten“ meldet. Bei Drehung werden auch die Tasten A und B getauscht."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "orientation": {
+        "name": "Lage",
+        "state": {
+          "display_up": "Liegt, Display oben",
+          "display_down": "Liegt, Display unten",
+          "usb_up": "Steht, USB oben",
+          "usb_down": "Steht kopfüber, USB unten",
+          "tilt_left": "Nach links gekippt",
+          "tilt_right": "Nach rechts gekippt"
+        }
+      },
+      "acceleration_x": {
+        "name": "Beschleunigung X"
+      },
+      "acceleration_y": {
+        "name": "Beschleunigung Y"
+      },
+      "acceleration_z": {
+        "name": "Beschleunigung Z"
+      },
+      "connected_via": {
+        "name": "Verbunden über",
+        "state_attributes": {
+          "source": {
+            "name": "Adresse"
+          }
+        }
+      },
+      "rssi": {
+        "name": "Signalstärke beim Verbinden"
+      },
+      "last_seen": {
+        "name": "Letzte Meldung"
+      }
+    },
+    "event": {
+      "button_a": {
+        "name": "Taste A",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "short_press": "Kurz gedrückt",
+              "long_press": "Lang gedrückt"
+            }
+          }
+        }
+      },
+      "button_b": {
+        "name": "Taste B",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "short_press": "Kurz gedrückt",
+              "long_press": "Lang gedrückt"
+            }
+          }
+        }
+      },
+      "button_ab": {
+        "name": "Tasten A+B",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "short_press": "Kurz gedrückt",
+              "long_press": "Lang gedrückt"
+            }
+          }
+        }
+      }
+    },
+    "notify": {
+      "display": {
+        "name": "Anzeige"
+      }
+    },
+    "text": {
+      "display_text": {
+        "name": "Anzeigetext"
+      }
+    }
+  },
+  "device_automation": {
+    "trigger_type": {
+      "button_a_short_press": "Taste A kurz gedrückt",
+      "button_a_long_press": "Taste A lang gedrückt",
+      "button_b_short_press": "Taste B kurz gedrückt",
+      "button_b_long_press": "Taste B lang gedrückt",
+      "button_ab_short_press": "Tasten A+B zusammen kurz gedrückt",
+      "button_ab_long_press": "Tasten A+B zusammen lang gedrückt"
+    }
+  },
+  "selector": {
+    "display_orientation": {
+      "options": {
+        "normal": "Normal",
+        "rotated": "Um 180° gedreht",
+        "auto": "Automatisch"
+      }
+    },
+    "icon": {
+      "options": {
+        "arrow_down": "Pfeil nach unten",
+        "arrow_left": "Pfeil nach links",
+        "arrow_right": "Pfeil nach rechts",
+        "arrow_up": "Pfeil nach oben",
+        "bell": "Glocke",
+        "diamond": "Raute",
+        "exclamation": "Ausrufezeichen",
+        "happy": "Fröhlich",
+        "heart": "Herz",
+        "house": "Haus",
+        "music": "Musik",
+        "no": "Nein (Kreuz)",
+        "sad": "Traurig",
+        "small_heart": "Kleines Herz",
+        "square": "Quadrat",
+        "yes": "Ja (Haken)"
+      }
+    }
+  },
+  "services": {
+    "show_icon": {
+      "name": "Symbol anzeigen",
+      "description": "Zeigt ein vordefiniertes Symbol auf dem 5×5-Display.",
+      "fields": {
+        "icon": {
+          "name": "Symbol",
+          "description": "Welches Symbol angezeigt wird."
+        },
+        "duration": {
+          "name": "Dauer",
+          "description": "Display nach so vielen Sekunden löschen. Ohne Dauer bleibt das Symbol stehen, bis etwas anderes angezeigt wird."
+        }
+      }
+    },
+    "show_pattern": {
+      "name": "Muster anzeigen",
+      "description": "Zeigt ein freies 5×5-Muster.",
+      "fields": {
+        "pattern": {
+          "name": "Muster",
+          "description": "25 LEDs Zeile für Zeile, „#“ an und „.“ aus, z. B. „.#.#. ##### ##### .###. ..#..“."
+        },
+        "duration": {
+          "name": "Dauer",
+          "description": "Display nach so vielen Sekunden löschen. Ohne Dauer bleibt das Muster stehen."
+        }
+      }
+    },
+    "clear_display": {
+      "name": "Display löschen",
+      "description": "Schaltet alle LEDs aus.",
+      "fields": {}
+    }
+  }
+}

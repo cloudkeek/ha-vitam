@@ -1,0 +1,28 @@
+# Changelog
+
+All notable changes to this project are documented here.
+Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follow [SemVer](https://semver.org/).
+
+## [0.6.0] - 2026-12-19
+
+First public release.
+
+### Added
+- Bluetooth discovery and setup for boards with the micro:bit Bluetooth
+  profile (see `boards/`), through a local adapter or any Bluetooth proxy.
+- Persistent connection with automatic reconnect after resets, proxy restarts
+  or a silent connection (watchdog).
+- Sensors: temperature (smoothed, adjustable offset), orientation, raw
+  acceleration (disabled by default).
+- Buttons: event entities "Button A", "Button B" and "Buttons A+B" with
+  `short_press` (on release) and `long_press` (while held, adjustable
+  threshold); device triggers for the automation editor.
+- Display: "Display" as a notification target (text scrolls, a single
+  character stands still), "Display text" for the dashboard, actions
+  `vitam.show_icon`, `vitam.show_pattern` and `vitam.clear_display`, option
+  "Display orientation" (normal, rotated 180°, automatic) with matching button
+  swap, restore after reconnect.
+- Diagnostics: connection path, signal strength, last message, diagnostics
+  download with redacted addresses.
+- Blueprints "Button toggles a light" and "Washing machine done".
+- Companion programs per board in `boards/`.

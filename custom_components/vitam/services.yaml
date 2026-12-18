@@ -1,0 +1,62 @@
+show_icon:
+  target:
+    entity:
+      integration: vitam
+      domain: notify
+  fields:
+    icon:
+      required: true
+      example: heart
+      selector:
+        select:
+          translation_key: icon
+          options:
+            - "arrow_down"
+            - "arrow_left"
+            - "arrow_right"
+            - "arrow_up"
+            - "bell"
+            - "diamond"
+            - "exclamation"
+            - "happy"
+            - "heart"
+            - "house"
+            - "music"
+            - "no"
+            - "sad"
+            - "small_heart"
+            - "square"
+            - "yes"
+    duration:
+      selector:
+        number:
+          min: 0.5
+          max: 3600
+          step: 0.5
+          unit_of_measurement: s
+          mode: box
+show_pattern:
+  target:
+    entity:
+      integration: vitam
+      domain: notify
+  fields:
+    pattern:
+      required: true
+      example: ".#.#. ##### ##### .###. ..#.."
+      selector:
+        text:
+          multiline: true
+    duration:
+      selector:
+        number:
+          min: 0.5
+          max: 3600
+          step: 0.5
+          unit_of_measurement: s
+          mode: box
+clear_display:
+  target:
+    entity:
+      integration: vitam
+      domain: notify

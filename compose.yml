@@ -1,0 +1,16 @@
+# Dev-Home-Assistant – NUR für die Entwicklung auf dem Entwicklungsrechner, nicht produktiv.
+# Start:   docker compose up -d
+# Log:     docker compose logs -f
+# Neustart nach Code-Änderung: docker compose restart
+services:
+  devha:
+    image: ghcr.io/home-assistant/home-assistant:stable
+    container_name: devha
+    network_mode: host
+    restart: "no"
+    environment:
+      - TZ=Europe/Berlin
+    volumes:
+      - ./devha/config:/config
+      - ./custom_components/vitam:/config/custom_components/vitam:ro
+      - /etc/localtime:/etc/localtime:ro

@@ -1,0 +1,216 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "description": "Choose the board to set up.",
+        "data": {
+          "address": "Device"
+        },
+        "data_description": {
+          "address": "Boards that Home Assistant currently sees via Bluetooth (local adapter or Bluetooth proxy)."
+        }
+      },
+      "bluetooth_confirm": {
+        "description": "Do you want to set up {name}?"
+      }
+    },
+    "abort": {
+      "already_configured": "Device is already configured",
+      "already_in_progress": "Configuration flow is already in progress",
+      "no_devices_found": "No board found. Make sure it runs a program with Bluetooth services, is in range of a Bluetooth adapter or proxy and is not connected to another device.",
+      "not_supported": "This device is not a supported board."
+    }
+  },
+  "exceptions": {
+    "device_not_found": {
+      "message": "Board {address} is not in range of any Bluetooth adapter or proxy."
+    },
+    "cannot_connect": {
+      "message": "Could not connect to board {address}: {error}"
+    },
+    "not_connected": {
+      "message": "The board is not connected right now."
+    },
+    "invalid_pattern": {
+      "message": "A pattern needs exactly 25 LEDs, row by row: “#” or “1” for on, “.” or “0” for off."
+    },
+    "unknown_board": {
+      "message": "The board type of this entry is unknown. Remove the entry and add the board again."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Board options",
+        "data": {
+          "temperature_offset": "Temperature offset",
+          "long_press_seconds": "Long press after",
+          "display_orientation": "Display orientation"
+        },
+        "data_description": {
+          "temperature_offset": "The sensor measures the chip temperature, which reads a few degrees too high. Compare with a thermometer and enter the difference (e.g. -3).",
+          "long_press_seconds": "How long a button must be held to count as a long press. Short presses fire when the button is released.",
+          "display_orientation": "Rotated: the board hangs upside down (e.g. wall case with the cable below). Automatic: rotated whenever the orientation sensor reports “USB down”. When rotated, buttons A and B swap too."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "orientation": {
+        "name": "Orientation",
+        "state": {
+          "display_up": "Lying flat, display up",
+          "display_down": "Lying flat, display down",
+          "usb_up": "Upright, USB on top",
+          "usb_down": "Upside down, USB at the bottom",
+          "tilt_left": "Tilted left",
+          "tilt_right": "Tilted right"
+        }
+      },
+      "acceleration_x": {
+        "name": "Acceleration X"
+      },
+      "acceleration_y": {
+        "name": "Acceleration Y"
+      },
+      "acceleration_z": {
+        "name": "Acceleration Z"
+      },
+      "connected_via": {
+        "name": "Connected via",
+        "state_attributes": {
+          "source": {
+            "name": "Address"
+          }
+        }
+      },
+      "rssi": {
+        "name": "Signal strength at connect"
+      },
+      "last_seen": {
+        "name": "Last message"
+      }
+    },
+    "event": {
+      "button_a": {
+        "name": "Button A",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "short_press": "Short press",
+              "long_press": "Long press"
+            }
+          }
+        }
+      },
+      "button_b": {
+        "name": "Button B",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "short_press": "Short press",
+              "long_press": "Long press"
+            }
+          }
+        }
+      },
+      "button_ab": {
+        "name": "Buttons A+B",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "short_press": "Short press",
+              "long_press": "Long press"
+            }
+          }
+        }
+      }
+    },
+    "notify": {
+      "display": {
+        "name": "Display"
+      }
+    },
+    "text": {
+      "display_text": {
+        "name": "Display text"
+      }
+    }
+  },
+  "device_automation": {
+    "trigger_type": {
+      "button_a_short_press": "Button A pressed briefly",
+      "button_a_long_press": "Button A held",
+      "button_b_short_press": "Button B pressed briefly",
+      "button_b_long_press": "Button B held",
+      "button_ab_short_press": "Buttons A+B pressed briefly together",
+      "button_ab_long_press": "Buttons A+B held together"
+    }
+  },
+  "selector": {
+    "display_orientation": {
+      "options": {
+        "normal": "Normal",
+        "rotated": "Rotated 180°",
+        "auto": "Automatic"
+      }
+    },
+    "icon": {
+      "options": {
+        "arrow_down": "Arrow down",
+        "arrow_left": "Arrow left",
+        "arrow_right": "Arrow right",
+        "arrow_up": "Arrow up",
+        "bell": "Bell",
+        "diamond": "Diamond",
+        "exclamation": "Exclamation mark",
+        "happy": "Happy",
+        "heart": "Heart",
+        "house": "House",
+        "music": "Music",
+        "no": "No (cross)",
+        "sad": "Sad",
+        "small_heart": "Small heart",
+        "square": "Square",
+        "yes": "Yes (check mark)"
+      }
+    }
+  },
+  "services": {
+    "show_icon": {
+      "name": "Show icon",
+      "description": "Shows a predefined icon on the 5×5 display.",
+      "fields": {
+        "icon": {
+          "name": "Icon",
+          "description": "Which icon to show."
+        },
+        "duration": {
+          "name": "Duration",
+          "description": "Clear the display after this many seconds. Without a duration the icon stays until something else is shown."
+        }
+      }
+    },
+    "show_pattern": {
+      "name": "Show pattern",
+      "description": "Shows a free 5×5 pattern.",
+      "fields": {
+        "pattern": {
+          "name": "Pattern",
+          "description": "25 LEDs row by row, “#” on and “.” off, e.g. “.#.#. ##### ##### .###. ..#..”."
+        },
+        "duration": {
+          "name": "Duration",
+          "description": "Clear the display after this many seconds. Without a duration the pattern stays."
+        }
+      }
+    },
+    "clear_display": {
+      "name": "Clear display",
+      "description": "Turns all LEDs off.",
+      "fields": {}
+    }
+  }
+}

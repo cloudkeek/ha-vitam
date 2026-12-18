@@ -1,0 +1,25 @@
+{
+  "services": {
+    "show_icon": {
+      "service": "mdi:emoticon-outline"
+    },
+    "show_pattern": {
+      "service": "mdi:dots-grid"
+    },
+    "clear_display": {
+      "service": "mdi:eraser"
+    }
+  },
+  "entity": {
+    "notify": {
+      "display": {
+        "default": "mdi:dots-grid"
+      }
+    },
+    "text": {
+      "display_text": {
+        "default": "mdi:form-textbox"
+      }
+    }
+  }
+}

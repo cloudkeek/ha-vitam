@@ -1,0 +1,106 @@
+name: Bug report
+description: Something does not work as expected.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for testing! Please **do not paste Bluetooth (MAC) addresses, IP
+        addresses, API keys or raw logs** here. Issues are public. The
+        diagnostics download from the device page already redacts addresses.
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you expect, and what happened instead?
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: How can we reproduce it?
+      placeholder: |
+        1. Flash vitam-basis.hex
+        2. ...
+    validations:
+      required: false
+
+  - type: input
+    id: integration-version
+    attributes:
+      label: Integration version
+      placeholder: "0.3.0"
+    validations:
+      required: true
+
+  - type: input
+    id: ha-version
+    attributes:
+      label: Home Assistant version
+      placeholder: "2026.12.1"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: bluetooth-path
+    attributes:
+      label: How does Home Assistant reach the board?
+      options:
+        - ESPHome Bluetooth proxy (ESP32)
+        - Other ESPHome-based proxy (e.g. smart speaker or display with custom firmware)
+        - Local Bluetooth adapter (USB dongle or built-in)
+        - Not sure
+    validations:
+      required: true
+
+  - type: input
+    id: proxy-details
+    attributes:
+      label: Proxy / adapter details
+      description: Model and firmware version, if known. No addresses, please.
+    validations:
+      required: false
+
+  - type: dropdown
+    id: board-program
+    attributes:
+      label: Program on the board
+      options:
+        - vitam-basis.hex from this repository (unchanged)
+        - Own MakeCode program based on ha-basis
+        - Other
+    validations:
+      required: true
+
+  - type: dropdown
+    id: power
+    attributes:
+      label: Power supply of the board
+      options:
+        - USB
+        - Battery
+    validations:
+      required: false
+
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostics
+      description: >
+        Device page → ⋮ → Download diagnostics. Drag the file in here.
+        Please check it once before uploading.
+    validations:
+      required: false
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Log excerpt (optional)
+      description: >
+        Only the relevant lines, with every Bluetooth and IP address replaced
+        by XX:XX:XX:XX:XX:XX.
+      render: text
+    validations:
+      required: false

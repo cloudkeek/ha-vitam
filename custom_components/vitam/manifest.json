@@ -1,0 +1,30 @@
+{
+  "domain": "vitam",
+  "name": "vitam",
+  "bluetooth": [
+    {
+      "local_name": "Calliope mini*",
+      "connectable": true
+    },
+    {
+      "local_name": "BBC micro:bit*",
+      "connectable": true
+    }
+  ],
+  "codeowners": [
+    "@cloudkeek"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "bluetooth_adapters"
+  ],
+  "documentation": "https://github.com/cloudkeek/ha-vitam",
+  "integration_type": "device",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/cloudkeek/ha-vitam/issues",
+  "loggers": [
+    "bleak_retry_connector"
+  ],
+  "requirements": [],
+  "version": "0.6.0"
+}

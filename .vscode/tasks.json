@@ -1,0 +1,30 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Tests",
+      "type": "shell",
+      "command": "uv run pytest -v",
+      "group": { "kind": "test", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "Lint + Format",
+      "type": "shell",
+      "command": "uv run ruff check --fix . && uv run ruff format .",
+      "problemMatcher": []
+    },
+    {
+      "label": "Dev-HA neu starten",
+      "type": "shell",
+      "command": "docker compose restart && docker compose logs -f --since 1s",
+      "problemMatcher": []
+    },
+    {
+      "label": "Dev-HA Log",
+      "type": "shell",
+      "command": "docker compose logs -f --tail 100",
+      "problemMatcher": []
+    }
+  ]
+}

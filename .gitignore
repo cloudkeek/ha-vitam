@@ -1,0 +1,17 @@
+
+# --- ha-vitam ---
+# Dev-Home-Assistant (lokale Test-Instanz)
+devha/
+# Secrets & lokale Einstellungen
+.env
+*.secret
+secrets.yaml
+# Editor
+.vscode/settings.json
+*.log
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
