@@ -28,9 +28,6 @@ class Board:
     # (axis index, sign of the gravity reading) -> orientation
     orientation_map: OrientationMap
     orientation_verified: bool  # checked on real hardware
-    # Texts written to the LED service scroll on the board itself. If False,
-    # the integration renders the scrolling text frame by frame.
-    firmware_scroll: bool = True
 
 
 BOARDS: tuple[Board, ...] = (
@@ -65,8 +62,6 @@ BOARDS: tuple[Board, ...] = (
             (0, 1): Orientation.TILT_RIGHT,
         },
         orientation_verified=True,
-        # V2.21: a text written to the LED service does not scroll, images work.
-        firmware_scroll=False,
     ),
 )
 
