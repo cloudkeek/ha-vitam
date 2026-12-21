@@ -52,17 +52,16 @@ BOARDS: tuple[Board, ...] = (
         name_prefix="BBC micro:bit",
         manufacturer="Micro:bit Educational Foundation",
         model="BBC micro:bit",
-        # From the documented axes (y < 0 means USB on top); to be checked on
-        # hardware.
+        # Checked on hardware (V2.21, 21.12.2026): y > 0 means USB on top.
         orientation_map={
             (2, -1): Orientation.DISPLAY_UP,
             (2, 1): Orientation.DISPLAY_DOWN,
-            (1, -1): Orientation.USB_UP,
-            (1, 1): Orientation.USB_DOWN,
+            (1, 1): Orientation.USB_UP,
+            (1, -1): Orientation.USB_DOWN,
             (0, -1): Orientation.TILT_LEFT,
             (0, 1): Orientation.TILT_RIGHT,
         },
-        orientation_verified=False,
+        orientation_verified=True,
     ),
 )
 

@@ -41,7 +41,11 @@ class VitamDisplayText(VitamEntity, TextEntity):
 
     @property
     def native_value(self) -> str | None:
-        """Last text sent to the display (empty when cleared)."""
+        """Text on the display; empty once it has scrolled through.
+
+        The frontend only sends changed values: if the text stayed, the same
+        text could not be entered twice.
+        """
         return self.coordinator.display.last_text or ""
 
     async def async_set_value(self, value: str) -> None:

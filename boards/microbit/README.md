@@ -1,7 +1,9 @@
 # vitam-basis – BBC micro:bit program for Home Assistant
 
-> **Status:** not yet tested on hardware. The ready-made `vitam-basis.hex`
-> follows after the first test.
+> **Status:** tested on a micro:bit V2.21.
+
+**Quick start:** drag [`vitam-basis.hex`](vitam-basis.hex) onto the `MICROBIT`
+drive. Building it yourself is only needed if you want to change it.
 
 ## What the display shows
 

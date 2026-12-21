@@ -273,3 +273,12 @@ def test_orientation_maps_are_complete() -> None:
     for board in BOARDS:
         assert set(board.orientation_map) == keys
         assert len(set(board.orientation_map.values())) == 6
+
+
+@pytest.mark.parametrize("board", BOARDS, ids=lambda board: board.key)
+def test_usb_up_is_positive_y(board) -> None:
+    """All boards so far read y > 0 with USB on top (checked on hardware)."""
+    assert detect_orientation((0, 1000, 0), board.orientation_map) is Orientation.USB_UP
+    assert (
+        detect_orientation((0, -1000, 0), board.orientation_map) is Orientation.USB_DOWN
+    )

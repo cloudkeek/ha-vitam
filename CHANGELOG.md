@@ -3,6 +3,21 @@
 All notable changes to this project are documented here.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follow [SemVer](https://semver.org/).
 
+## [0.6.1] - 2026-12-22
+
+### Fixed
+- BBC micro:bit: orientation "USB up" and "USB down" were swapped, which also
+  turned the display the wrong way with *Display orientation* = *Automatic*.
+- Text on a rotated display keeps its lower-case letters.
+- "Display text" empties itself once a text has scrolled through, so the same
+  text can be sent again.
+
+### Added
+- Ready-made program `boards/microbit/vitam-basis.hex` for the BBC micro:bit.
+
+### Changed
+- BBC micro:bit V2: temperature, buttons and orientation checked on hardware.
+
 ## [0.6.0] - 2026-12-19
 
 First public release.
