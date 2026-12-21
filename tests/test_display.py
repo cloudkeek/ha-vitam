@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import string
+
 import pytest
 
 from custom_components.vitam.display import (
@@ -40,11 +42,18 @@ def test_rotate_180() -> None:
 
 
 def test_char_rows_normalizes() -> None:
-    """Lower case as upper case, umlauts without dots, unknown as '?'."""
-    assert char_rows("w") == char_rows("W") == glyph_to_rows(FONT["W"])
-    assert char_rows("ä") == char_rows("A")
+    """Umlauts without dots, unknown as '?'."""
+    assert char_rows("W") == glyph_to_rows(FONT["W"])
+    assert char_rows("ä") == char_rows("a")
+    assert char_rows("Ä") == char_rows("A")
     assert char_rows("€") == char_rows("?")
     assert char_rows(" ") == BLANK
+
+
+def test_all_letters_have_their_own_glyph() -> None:
+    """Upper and lower case letters and digits are all distinct."""
+    chars = string.ascii_letters + string.digits
+    assert len({char_rows(char) for char in chars}) == len(chars)
 
 
 def test_parse_pattern() -> None:

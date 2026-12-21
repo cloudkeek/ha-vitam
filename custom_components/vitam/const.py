@@ -53,6 +53,8 @@ LONG_PRESS_MAX = 3.0
 # Display
 DISPLAY_TEXT_MAX = 20  # LED text characteristic: at most 20 bytes
 SCROLL_FRAME_DELAY = 0.15  # s per column when the integration scrolls itself
+# The firmware scrolls 6 columns per character, plus 6 until the display is blank.
+FIRMWARE_CHAR_TIME = 6 * 0.12  # s
 # The base program shows a check mark for 0.5 s after connecting and then
 # clears the display - wait longer before restoring our content.
 DISPLAY_RESTORE_DELAY = 1.5

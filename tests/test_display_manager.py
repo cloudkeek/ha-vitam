@@ -58,6 +58,7 @@ def manager(device: FakeDevice, tasks: list[asyncio.Task]) -> DisplayManager:
 
     display = DisplayManager(device, create_task)  # type: ignore[arg-type]
     display.frame_delay = 0
+    display.firmware_char_time = 0
     display.restore_delay = 0
     return display
 
@@ -66,17 +67,23 @@ async def _settle(tasks: list[asyncio.Task]) -> None:
     await asyncio.gather(*tasks, return_exceptions=True)
 
 
-async def test_text_scrolled_by_firmware(manager, device) -> None:
-    """Without rotation the firmware scrolls the text."""
+async def test_text_scrolled_by_firmware(manager, device, tasks) -> None:
+    """Without rotation the firmware scrolls; then the text is forgotten."""
     await manager.show_text("  Hallo Welt ")
     assert device.writes == [("text", "Hallo Welt")]
     assert manager.last_text == "Hallo Welt"
+    await _settle(tasks)
+    assert manager.last_text is None
+    await manager.show_text("Hallo Welt")  # the same text again
+    assert device.writes == [("text", "Hallo Welt")] * 2
+    await _settle(tasks)
 
 
 async def test_single_character_stands_still(manager, device) -> None:
     """One character is drawn as an image instead of scrolling."""
-    await manager.show_text("w")
+    await manager.show_text("W")
     assert device.writes == [("matrix", char_rows("W"))]
+    assert manager.last_text == "W"
 
 
 async def test_rotated_text_rendered_by_integration(manager, device, tasks) -> None:
@@ -87,6 +94,7 @@ async def test_rotated_text_rendered_by_integration(manager, device, tasks) -> N
     assert all(kind == "matrix" for kind, _ in device.writes)
     assert len(device.writes) > 5
     assert device.writes[-1] == ("matrix", rotate_180(BLANK))
+    assert manager.last_text is None
 
 
 async def test_rotated_image(manager, device) -> None:

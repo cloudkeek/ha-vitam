@@ -8,6 +8,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follo
 ### Fixed
 - BBC micro:bit: orientation "USB up" and "USB down" were swapped, which also
   turned the display the wrong way with *Display orientation* = *Automatic*.
+- Text on a rotated display keeps its lower-case letters.
+- "Display text" empties itself once a text has scrolled through, so the same
+  text can be sent again.
 
 ### Added
 - Ready-made program `boards/microbit/vitam-basis.hex` for the BBC micro:bit.

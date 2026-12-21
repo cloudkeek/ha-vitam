@@ -76,6 +76,7 @@ imports into your Home Assistant with one click.
   several characters scrolls once; a single character (e.g. `W`) stands
   still until something else is shown.
 - **Display text:** type directly in the dashboard; an empty text clears.
+  The field empties itself once a text has scrolled through.
 - **Actions:** `vitam.show_icon` (heart, check mark, cross, arrows,
   bell, house, …), `vitam.show_pattern` (25 LEDs row by row, `#` on
   and `.` off) and `vitam.clear_display`. Icons and patterns accept an

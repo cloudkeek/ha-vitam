@@ -4,7 +4,8 @@ Home Assistant-free like device.py. One thing is shown at a time: every new
 command cancels a running scroll or a pending "clear after duration".
 
 - Text with several characters scrolls once. Without rotation the firmware
-  scrolls it; rotated, this class renders it frame by frame.
+  scrolls it; rotated, this class renders it frame by frame. Afterwards the
+  text is forgotten, so that the same text can be entered again.
 - A single character, an icon or a pattern stands still. Without a duration
   it is *persistent*: it survives reconnects and follows the rotation.
 """
@@ -20,6 +21,7 @@ from typing import Any
 from .const import (
     DISPLAY_RESTORE_DELAY,
     DISPLAY_TEXT_MAX,
+    FIRMWARE_CHAR_TIME,
     SCROLL_FRAME_DELAY,
     DisplayOrientation,
     Orientation,
@@ -41,8 +43,9 @@ class DisplayManager:
         self._create_task = create_task
         self.mode = DisplayOrientation.NORMAL
         self.frame_delay = SCROLL_FRAME_DELAY
+        self.firmware_char_time = FIRMWARE_CHAR_TIME
         self.restore_delay = DISPLAY_RESTORE_DELAY
-        self.last_text: str | None = None
+        self.last_text: str | None = None  # text on the display, if any
         self.on_change: Callable[[], None] = lambda: None  # last_text changed
         self._persistent: bytes | None = None  # unrotated image to keep
         self._task: asyncio.Task[None] | None = None
@@ -76,6 +79,10 @@ class DisplayManager:
             self._task = self._create_task(self._scroll(text), "vitam scroll")
         else:
             await self._device.write_text(firmware_text(text))
+            self._task = self._create_task(
+                self._forget_after((len(text) + 1) * self.firmware_char_time),
+                "vitam firmware scroll",
+            )
 
     async def show_image(
         self, rows: bytes, duration: float | None = None, text: str | None = None
@@ -148,6 +155,11 @@ class DisplayManager:
             for frame in scroll_frames(text):
                 await self._device.write_matrix(rotate_180(frame))
                 await asyncio.sleep(self.frame_delay)
+        self._set_text(None)
+
+    async def _forget_after(self, delay: float) -> None:
+        await asyncio.sleep(delay)
+        self._set_text(None)
 
     async def _clear_after(self, duration: float) -> None:
         await asyncio.sleep(duration)
