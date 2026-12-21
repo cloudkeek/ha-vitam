@@ -8,6 +8,11 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follo
 ### Fixed
 - BBC micro:bit V2: texts with several characters now scroll. The board does
   not scroll texts received over Bluetooth, so the integration renders them.
+- BBC micro:bit: orientation "USB up" and "USB down" were swapped, which also
+  turned the display the wrong way with *Display orientation* = *Automatic*.
+
+### Added
+- Ready-made program `boards/microbit/vitam-basis.hex` for the BBC micro:bit.
 
 ### Changed
 - BBC micro:bit V2: temperature, buttons and orientation checked on hardware.
