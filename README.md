@@ -85,7 +85,8 @@ imports into your Home Assistant with one click.
   *Rotated 180°* or *Automatic* (follows the orientation sensor). Images and
   text are turned, and buttons A and B swap so that A stays on the left.
   Rotated text is drawn by the integration column by column, which is a bit
-  slower than the board's own scrolling.
+  slower than the board's own scrolling. On the BBC micro:bit this applies to
+  all scrolling text.
 
 ```yaml
 actions:

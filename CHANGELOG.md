@@ -3,6 +3,15 @@
 All notable changes to this project are documented here.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follow [SemVer](https://semver.org/).
 
+## [0.6.1] - unreleased
+
+### Fixed
+- BBC micro:bit V2: texts with several characters now scroll. The board does
+  not scroll texts received over Bluetooth, so the integration renders them.
+
+### Changed
+- BBC micro:bit V2: temperature, buttons and orientation checked on hardware.
+
 ## [0.6.0] - 2026-12-19
 
 First public release.

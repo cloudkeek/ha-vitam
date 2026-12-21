@@ -28,6 +28,9 @@ class Board:
     # (axis index, sign of the gravity reading) -> orientation
     orientation_map: OrientationMap
     orientation_verified: bool  # checked on real hardware
+    # Texts written to the LED service scroll on the board itself. If False,
+    # the integration renders the scrolling text frame by frame.
+    firmware_scroll: bool = True
 
 
 BOARDS: tuple[Board, ...] = (
@@ -52,8 +55,7 @@ BOARDS: tuple[Board, ...] = (
         name_prefix="BBC micro:bit",
         manufacturer="Micro:bit Educational Foundation",
         model="BBC micro:bit",
-        # From the documented axes (y < 0 means USB on top); to be checked on
-        # hardware.
+        # Checked on hardware (V2.21, 21.12.2026): y < 0 means USB on top.
         orientation_map={
             (2, -1): Orientation.DISPLAY_UP,
             (2, 1): Orientation.DISPLAY_DOWN,
@@ -62,7 +64,9 @@ BOARDS: tuple[Board, ...] = (
             (0, -1): Orientation.TILT_LEFT,
             (0, 1): Orientation.TILT_RIGHT,
         },
-        orientation_verified=False,
+        orientation_verified=True,
+        # V2.21: a text written to the LED service does not scroll, images work.
+        firmware_scroll=False,
     ),
 )
 

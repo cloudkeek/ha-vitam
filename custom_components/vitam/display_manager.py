@@ -3,8 +3,9 @@
 Home Assistant-free like device.py. One thing is shown at a time: every new
 command cancels a running scroll or a pending "clear after duration".
 
-- Text with several characters scrolls once. Without rotation the firmware
-  scrolls it; rotated, this class renders it frame by frame.
+- Text with several characters scrolls once. The firmware scrolls it if the
+  board can do that and the display is not rotated; otherwise this class
+  renders it frame by frame.
 - A single character, an icon or a pattern stands still. Without a duration
   it is *persistent*: it survives reconnects and follows the rotation.
 """
@@ -72,7 +73,7 @@ class DisplayManager:
         self._cancel()
         self._persistent = None
         self._require_connection()
-        if self.rotated:
+        if self.rotated or not self._device.board.firmware_scroll:
             self._task = self._create_task(self._scroll(text), "vitam scroll")
         else:
             await self._device.write_text(firmware_text(text))
@@ -146,7 +147,7 @@ class DisplayManager:
     async def _scroll(self, text: str) -> None:
         with contextlib.suppress(BoardNotConnectedError):
             for frame in scroll_frames(text):
-                await self._device.write_matrix(rotate_180(frame))
+                await self._write(frame)
                 await asyncio.sleep(self.frame_delay)
 
     async def _clear_after(self, duration: float) -> None:

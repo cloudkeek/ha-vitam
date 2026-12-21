@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+from types import SimpleNamespace
 
 import pytest
 
@@ -14,6 +15,7 @@ from custom_components.vitam.display import (
     char_rows,
     glyph_to_rows,
     rotate_180,
+    scroll_frames,
 )
 from custom_components.vitam.display_manager import DisplayManager
 
@@ -25,6 +27,7 @@ class FakeDevice:
 
     def __init__(self) -> None:
         self.is_connected = True
+        self.board = SimpleNamespace(firmware_scroll=True)
         self.orientation: Orientation | None = None
         self.writes: list[tuple[str, object]] = []
 
@@ -71,6 +74,15 @@ async def test_text_scrolled_by_firmware(manager, device) -> None:
     await manager.show_text("  Hallo Welt ")
     assert device.writes == [("text", "Hallo Welt")]
     assert manager.last_text == "Hallo Welt"
+
+
+async def test_text_rendered_if_firmware_cannot_scroll(manager, device, tasks) -> None:
+    """Boards without firmware scrolling get unrotated frames."""
+    device.board.firmware_scroll = False
+    await manager.show_text("Hi")
+    await _settle(tasks)
+    assert device.writes == [("matrix", frame) for frame in scroll_frames("Hi")]
+    assert manager.last_text == "Hi"
 
 
 async def test_single_character_stands_still(manager, device) -> None:

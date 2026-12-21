@@ -1,7 +1,7 @@
 # vitam-basis – BBC micro:bit program for Home Assistant
 
-> **Status:** not yet tested on hardware. The ready-made `vitam-basis.hex`
-> follows after the first test.
+> **Status:** tested on a micro:bit V2.21. The ready-made `vitam-basis.hex`
+> follows.
 
 ## What the display shows
 
