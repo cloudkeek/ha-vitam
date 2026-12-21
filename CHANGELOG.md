@@ -3,7 +3,7 @@
 All notable changes to this project are documented here.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follow [SemVer](https://semver.org/).
 
-## [0.6.1] - unreleased
+## [0.6.1] - 2026-12-22
 
 ### Fixed
 - BBC micro:bit: orientation "USB up" and "USB down" were swapped, which also
